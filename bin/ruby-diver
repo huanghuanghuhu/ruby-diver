@@ -1,0 +1,9 @@
+#!/usr/bin/env ruby
+
+# Add lib to load path
+$LOAD_PATH.unshift File.expand_path('../../lib', __FILE__)
+
+require 'ruby_diver/ui/main_window'
+
+# Launch the Application
+RubyDiver::UI::MainWindow.launch

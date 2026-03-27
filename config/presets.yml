@@ -1,0 +1,6 @@
+presets:
+  preset_custom: null
+  preset_images: "jpg, png, webp"
+  preset_docs: "pdf, docx, txt"
+  preset_archives: "zip, rar, 7z"
+  preset_media: "mp4, mov, mp3"

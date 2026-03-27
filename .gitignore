@@ -1,0 +1,13 @@
+# RubyDiver Git Ignore
+.settings.json
+.rspec_status
+spec/examples.txt
+vendor/
+.bundle/
+Gemfile.lock
+*.gem
+*.log
+tmp/
+tmp/
+.idea/
+.DS_Store

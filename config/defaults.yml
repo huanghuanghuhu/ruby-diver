@@ -1,0 +1,7 @@
+ui:
+  main_window:
+    width: 800
+    height: 600
+  settings_window:
+    width: 300
+    height: 150
