@@ -81,7 +81,7 @@ module RubyDiver
                   }
                   button(t(:open_logs)) { 
                     on_clicked { 
-                      log_dir = File.expand_path('../../../../../logs', __FILE__)
+                      log_dir = RubyDiver::Util::Settings::LOGS_DIR
                       RubyDiver::Util::Disk.open_in_explorer(log_dir)
                     }
                   }

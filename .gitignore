@@ -11,3 +11,5 @@ tmp/
 tmp/
 .idea/
 .DS_Store
+build/
+.package_cache/

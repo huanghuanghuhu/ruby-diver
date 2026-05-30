@@ -4,7 +4,9 @@ require 'fileutils'
 module RubyDiver
   module Util
     class Settings
-      SETTINGS_FILE = File.expand_path('../../../.settings.json', __FILE__)
+      SETTINGS_DIR = File.expand_path('~/.rubydiver')
+      SETTINGS_FILE = File.join(SETTINGS_DIR, 'settings.json')
+      LOGS_DIR = File.join(SETTINGS_DIR, 'logs')
 
       def self.load
         return default_settings unless File.exist?(SETTINGS_FILE)
@@ -18,6 +20,7 @@ module RubyDiver
       end
 
       def self.save(settings)
+        FileUtils.mkdir_p(SETTINGS_DIR)
         File.write(SETTINGS_FILE, JSON.generate(settings))
       rescue => e
         puts "Warning: Could not save settings: #{e.message}"

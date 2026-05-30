@@ -41,7 +41,7 @@ module RubyDiver
         def load_history
           Thread.new do
             begin
-              log_dir = File.expand_path('../../../../../logs', __FILE__)
+              log_dir = RubyDiver::Util::Settings::LOGS_DIR
               h_dates, rows_by_date = RubyDiver::Util::HistoryParser.parse_logs(log_dir)
               Glimmer::LibUI.queue_main do
                 @history_rows_by_date = rows_by_date
@@ -67,7 +67,7 @@ module RubyDiver
           self.filtered_history_rows = []
           self.selected_date = nil
           update_stats(total: 0, extracted: 0, skipped: 0, errors: 0)
-          log_dir = File.expand_path('../../../../logs', __FILE__)
+          log_dir = RubyDiver::Util::Settings::LOGS_DIR
           Dir.glob(File.join(log_dir, 'extract_audit_*.log')).each { |f| File.delete(f) rescue nil }
         end
       end

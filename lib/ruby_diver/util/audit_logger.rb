@@ -1,5 +1,6 @@
 require 'fileutils'
 require 'ruby_diver/util/formatter'
+require 'ruby_diver/util/settings'
 
 module RubyDiver
   module Util
@@ -7,7 +8,7 @@ module RubyDiver
       attr_reader :log_path
 
       def initialize(log_dir = nil)
-        @log_dir = log_dir || File.expand_path('../../../../logs', __FILE__)
+        @log_dir = log_dir || Settings::LOGS_DIR
         FileUtils.mkdir_p(@log_dir)
         @log_path = File.join(@log_dir, "extract_audit_#{Time.now.strftime('%Y%m%d_%H%M%S')}.log")
         @file = File.open(@log_path, 'a')
