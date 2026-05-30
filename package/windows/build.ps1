@@ -66,9 +66,9 @@ Write-Host "[+] Bundling RubyGems..." -ForegroundColor Yellow
 $Env:PATH = "$RubyExtractDir\bin;" + $Env:PATH
 
 Push-Location $AppSourceDir
-& "$RubyExtractDir\bin\bundle.cmd" config set --local path "vendor/bundle"
-& "$RubyExtractDir\bin\bundle.cmd" config set --local without "development test"
-& "$RubyExtractDir\bin\bundle.cmd" install
+bundle config set --local path "vendor/bundle"
+bundle config set --local without "development test"
+bundle install
 Pop-Location
 
 # 6. Compile Launcher.exe
