@@ -20,37 +20,38 @@ New-Item -ItemType Directory -Path $AppDir -Force > $null
 New-Item -ItemType Directory -Path $AppSourceDir -Force > $null
 New-Item -ItemType Directory -Path $CacheDir -Force > $null
 
-# 2. Download portable Ruby (RubyInstaller 3.2.2 7-Zip)
+# 2. Download portable Windows Ruby (RubyInstaller 3.2.2)
 $RubyVer = "3.2.2-1"
-$Ruby7z = "rubyinstaller-$RubyVer-x64.7z"
-$RubyUrl = "https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.2.2-1/$Ruby7z"
-$RubyDownloadPath = Join-Path $CacheDir $Ruby7z
+$RubyExe = "rubyinstaller-$RubyVer-x64.exe"
+$RubyUrl = "https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.2.2-1/$RubyExe"
+$RubyDownloadPath = Join-Path $CacheDir $RubyExe
 
 if (-not (Test-Path $RubyDownloadPath)) {
-    Write-Host "[+] Downloading portable Windows Ruby ($RubyVer)..." -ForegroundColor Yellow
-    Invoke-WebRequest -Uri $RubyUrl -OutFile $RubyDownloadPath
+    Write-Host "[+] Downloading Windows Ruby Installer ($RubyVer)..." -ForegroundColor Yellow
+    # Use native curl.exe which is more reliable for large files and redirects on Windows CI
+    & curl.exe -sL -o $RubyDownloadPath $RubyUrl
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to download Ruby from $RubyUrl"
+    }
 } else {
-    Write-Host "[*] Using cached Ruby archive..." -ForegroundColor Green
+    Write-Host "[*] Using cached Ruby installer..." -ForegroundColor Green
 }
 
-# 3. Extract Ruby
-Write-Host "[+] Extracting Ruby interpreter..." -ForegroundColor Yellow
+# 3. Install Ruby to App Directory
+Write-Host "[+] Installing Ruby interpreter to $AppDir\ruby ..." -ForegroundColor Yellow
+
 $RubyExtractDir = Join-Path $AppDir "ruby"
-New-Item -ItemType Directory -Path $RubyExtractDir -Force > $null
-
-# Use 7-Zip if available in Path, otherwise fallback to PowerShell expansion
-if (Get-Command "7z" -ErrorAction SilentlyContinue) {
-    & 7z x $RubyDownloadPath "-o$BuildDir" -y > $null
-} else {
-    Write-Host "[!] 7-Zip not found in PATH. Attempting extraction via Expand-Archive or fallback." -ForegroundColor Red
-    Write-Host "Please ensure 7-Zip is installed for 7z extraction."
-    throw "7-Zip is required to extract .7z files. Please install 7-Zip and add to PATH."
+if (Test-Path $RubyExtractDir) {
+    Remove-Item -Path $RubyExtractDir -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-# Move extracted folder to 'ruby'
-$ExtractedFolder = Get-ChildItem -Path $BuildDir -Directory | Where-Object { $_.Name -ne "RubyDiver" } | Select-Object -First 1
-Remove-Item -Path $RubyExtractDir -Recurse -Force -ErrorAction SilentlyContinue
-Move-Item -Path $ExtractedFolder.FullName -Destination $RubyExtractDir
+# Run the installer silently into the target directory
+$InstallArgs = @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/DIR=$RubyExtractDir", "/TASKS=nomodpath,noassocfiles")
+Write-Host "Running: $RubyDownloadPath $InstallArgs"
+$Process = Start-Process -FilePath $RubyDownloadPath -ArgumentList $InstallArgs -Wait -NoNewWindow -PassThru
+if ($Process.ExitCode -ne 0) {
+    throw "Ruby installer failed with exit code $($Process.ExitCode)"
+}
 
 # 4. Copy app files
 Write-Host "[+] Copying application source files..." -ForegroundColor Yellow
