@@ -49,6 +49,7 @@ if (Get-Command "7z" -ErrorAction SilentlyContinue) {
 
 # Move extracted folder to 'ruby'
 $ExtractedFolder = Get-ChildItem -Path $BuildDir -Directory | Where-Object { $_.Name -ne "RubyDiver" } | Select-Object -First 1
+Remove-Item -Path $RubyExtractDir -Recurse -Force -ErrorAction SilentlyContinue
 Move-Item -Path $ExtractedFolder.FullName -Destination $RubyExtractDir
 
 # 4. Copy app files
