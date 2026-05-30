@@ -6,19 +6,18 @@ AppVersion=1.0.0
 AppPublisher=FC Projects
 DefaultDirName={autopf}\RubyDiver
 DefaultGroupName=RubyDiver
-OutputDir=..\Output
+OutputDir={#MyOutputDir}
 OutputBaseFilename=RubyDiverSetup
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\RubyDiver.exe
-SetupIconFile=icon.ico
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "RubyDiver\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
+Source: "{#MyAppDir}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\RubyDiver"; Filename: "{app}\RubyDiver.exe"

@@ -102,7 +102,11 @@ $InnoCompiler = "${Env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 if (Test-Path $InnoCompiler) {
     Write-Host "[+] Compiling Inno Setup installer..." -ForegroundColor Yellow
     $IssScript = Join-Path $PSScriptRoot "installer.iss"
-    & $InnoCompiler $IssScript
+    $MyOutputDir = Join-Path $BuildDir "Output"
+    & $InnoCompiler "/dMyAppDir=$AppDir" "/dMyOutputDir=$MyOutputDir" $IssScript
+    if ($LASTEXITCODE -ne 0) {
+        throw "Inno Setup compilation failed!"
+    }
     Write-Host "[+] Installer created successfully in build\windows\Output!" -ForegroundColor Green
 } else {
     Write-Host "[!] Inno Setup 6 not found at $InnoCompiler. Standalone folder is ready at build\windows\RubyDiver" -ForegroundColor Yellow
